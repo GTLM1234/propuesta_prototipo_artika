@@ -1,0 +1,27 @@
+/* css/styles.css */
+
+/* Estilos del Encabezado */
+.header-bg {
+    background-color: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Estilos del Pie de Página */
+.footer-bg {
+    background-color: #333333;
+    color: white;
+}
+
+/* Animaciones simples */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.animate-bounce-in {
+    animation: fadeIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}

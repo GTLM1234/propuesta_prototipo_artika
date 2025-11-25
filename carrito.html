@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito | Artika Helados</title>
+    
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'artika-red': '#EC0216',
+                        'artika-gray': '#F5F5F5',
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-artika-gray min-h-screen flex flex-col">
+
+    <header class="header-bg shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+                <img src="img/artika_logo.png" alt="Logo Artika" class="h-14 w-auto hover:scale-105 transition-transform duration-300">
+            </a>
+
+            <nav class="space-x-8 hidden md:flex items-center">
+                <a href="index.html" class="text-gray-800 hover:text-artika-red font-medium">Inicio</a>
+                <a href="catalogo.html" class="text-gray-800 hover:text-artika-red font-medium">Catálogo</a>
+                <a href="carrito.html" class="text-artika-red font-bold">Carrito</a> <a href="#" class="text-gray-800 hover:text-artika-red font-medium">Mi Cuenta</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <h1 class="text-4xl font-extrabold text-gray-900 mb-8 border-b-4 border-artika-red pb-2">Tu Carrito de Compras</h1>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <section class="lg:w-8/12 bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Productos Añadidos</h2>
+                
+                <div id="empty-cart-msg" class="text-center py-10 text-gray-500 hidden">
+                    <p class="text-lg">Tu carrito está vacío 😔</p>
+                    <a href="catalogo.html" class="text-artika-red font-bold hover:underline mt-2 block">Ir al Catálogo</a>
+                </div>
+
+                <div id="cart-items" class="space-y-4">
+                    </div>
+            </section>
+
+            <aside class="lg:w-4/12 p-6 bg-white rounded-xl shadow-lg h-fit">
+                <h2 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Resumen</h2>
+                <div class="space-y-3 text-gray-700">
+                    <div class="flex justify-between"><span>Subtotal:</span><span id="subtotal" class="font-medium">S/ 0.00</span></div>
+                    <div class="flex justify-between"><span>Envío:</span><span id="shipping" class="font-medium">S/ 0.00</span></div>
+                    <div class="flex justify-between border-b pb-3"><span>IGV (18%):</span><span id="tax" class="font-medium">S/ 0.00</span></div>
+                    <div class="flex justify-between pt-3"><span class="text-xl font-bold text-gray-900">Total:</span><span id="total" class="text-xl font-bold text-artika-red">S/ 0.00</span></div>
+                </div>
+                
+                <a href="checkout.html" id="checkout-btn" class="block w-full text-center bg-artika-red text-white py-3 mt-6 rounded-lg font-semibold text-lg hover:bg-artika-red/90 transition shadow-xl opacity-50 cursor-not-allowed pointer-events-none">
+                    Proceder al Pago
+                </a>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer-bg mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <p>&copy; 2025 Artika - Helados Artesanales. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

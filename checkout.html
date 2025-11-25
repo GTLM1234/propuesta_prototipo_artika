@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Artika</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'artika-red': '#EC0216', 'artika-gray': '#F5F5F5' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-artika-gray min-h-screen flex flex-col">
+
+    <header class="header-bg shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-center">
+            <a href="index.html" class="text-3xl font-bold text-artika-red flex items-center">Artika | Checkout Seguro</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-10 w-full">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <section class="lg:w-8/12 space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">1. Datos de Envío</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Nombre Completo" class="p-3 border rounded-lg w-full">
+                        <input type="text" placeholder="Teléfono" class="p-3 border rounded-lg w-full">
+                        <input type="text" placeholder="Dirección" class="p-3 border rounded-lg w-full md:col-span-2">
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md checkout-form">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">2. Método de Pago</h2>
+                    <div class="flex gap-4 mb-6">
+                        <div onclick="selectPayment('card')" id="opt-card" class="cursor-pointer w-1/2 border-2 border-artika-red bg-red-50 rounded-lg p-4 flex justify-center font-semibold text-artika-red">💳 Tarjeta</div>
+                        <div onclick="selectPayment('yape')" id="opt-yape" class="cursor-pointer w-1/2 border-2 border-gray-200 rounded-lg p-4 flex justify-center font-semibold text-gray-500">📱 Yape</div>
+                    </div>
+
+                    <div id="form-card" class="space-y-4">
+                        <input type="text" placeholder="Número Tarjeta" class="w-full p-3 border rounded-lg">
+                        <div class="flex gap-4">
+                            <input type="text" placeholder="MM/AA" class="w-1/2 p-3 border rounded-lg">
+                            <input type="text" placeholder="CVV" class="w-1/2 p-3 border rounded-lg">
+                        </div>
+                    </div>
+
+                    
+                    <div id="form-yape" class="hidden text-center p-6 bg-gray-50 rounded-lg space-y-4">
+                        <p class="font-bold text-purple-700 text-lg">¡Escanea el QR para pagar!</p>
+                        
+                        <div class="mx-auto w-48 h-48 bg-white p-2 rounded-lg shadow-sm border border-gray-200">
+                            <img src="img/qr_yape.jpg" alt="QR Yape Artika" class="w-full h-full object-contain">
+                        </div>
+
+                        <div class="text-gray-600">
+                            <p>O envía el pago al número:</p>
+                            <p class="text-2xl font-bold text-gray-800 tracking-wider my-1">987 654 321</p>
+                            <p class="text-sm">(A nombre de Helados Artika S.A.C)</p>
+                        </div>
+
+                        <input type="text" id="yape-code" placeholder="Ingresa el N° de Operación (Ej. 123456)" class="w-full md:w-2/3 p-3 border rounded-lg text-center focus:ring-2 focus:ring-purple-500 outline-none mt-4">
+                    </div>    
+                </div>
+            </section>
+
+            <aside class="lg:w-4/12">
+                <div class="bg-white p-6 rounded-xl shadow-lg sticky top-24">
+                    <h3 class="text-lg font-bold border-b pb-2 mb-4">Total a Pagar</h3>
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-gray-600">Total</span>
+                        <span id="checkout-total" class="text-2xl font-extrabold text-artika-red">S/ 0.00</span>
+                    </div>
+                    <button onclick="processCheckout()" id="pay-btn" class="w-full bg-artika-red text-white py-4 rounded-lg font-bold text-lg hover:bg-red-700 transition shadow-xl">Finalizar Compra</button>
+                    <p class="text-xs text-center text-gray-400 mt-4">🔒 Tus datos están protegidos por SSL</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer-bg mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <p>&copy; 2025 Artika - Helados Artesanales. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <script src="js/main.js"></script>
+    
+    <script>
+        // Pequeño script auxiliar para leer el total del carrito al cargar el checkout
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = JSON.parse(localStorage.getItem('artika-cart')) || [];
+            const IGV_RATE = 0.18;
+            const SHIPPING_COST = 5.00;
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * IGV_RATE;
+            // Si hay productos, cobramos envío, si no, 0
+            const shipping = subtotal > 0 ? SHIPPING_COST : 0;
+            const total = subtotal + shipping + tax;
+
+            const totalEl = document.getElementById('checkout-total');
+            if(totalEl) {
+                totalEl.textContent = `S/ ${total.toFixed(2)}`;
+            }
+        });
+    </script>
+</body>
+</html>

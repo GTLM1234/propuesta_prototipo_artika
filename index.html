@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Artika Helados</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'artika-red': '#EC0216',
+                        'artika-gray': '#F5F5F5',
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    animation: {
+                    'bounce-slow': 'bounce 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-sans bg-artika-gray min-h-screen flex flex-col">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+
+            <a href="index.html" class="flex items-center">
+                <img src="img/artika_logo.png" alt="Logo Artika" class="h-14 w-auto hover:scale-105 transition-transform duration-300">
+            </a>
+
+            <nav class="space-x-8 hidden md:flex items-center">
+                <a href="index.html" class="text-artika-red font-bold">Inicio</a>
+                <a href="catalogo.html" class="text-gray-800 hover:text-artika-red font-medium">Catálogo</a>
+                <a href="carrito.html" class="text-gray-800 hover:text-artika-red font-medium">Carrito</a>
+                <a href="#" class="text-gray-800 hover:text-artika-red font-medium">Mi Cuenta</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="relative bg-artika-red text-white overflow-hidden">
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 relative z-10">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                
+                <div class="text-center md:text-left">
+                    <h1 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight leading-tight">
+                        Helados Artesanales <br> de Calidad
+                    </h1>
+                    <p class="text-xl mb-8 text-red-100 font-medium max-w-lg mx-auto md:mx-0">
+                        Sabores auténticos del Perú hechos con ingredientes naturales. ¡El rojo que te antoja!
+                    </p>
+                    <a href="catalogo.html" class="inline-block bg-white text-artika-red font-bold py-3 px-8 rounded-full text-lg shadow-lg hover:bg-gray-100 hover:scale-105 transition transform duration-300">
+                        Comprar Ahora
+                    </a>
+                </div>
+
+                <div class="flex justify-center md:justify-end relative">
+                    <img src="img/pet.png" 
+                        alt="Personaje Artika" 
+                        class="w-64 md:w-96 lg:w-[450px] object-contain drop-shadow-2xl animate-bounce-slow">
+                </div>
+
+            </div>
+        </div>
+        
+    </section>
+
+    <footer class="bg-gray-800 text-white mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <p>&copy; 2025 Artika - Helados Artesanales. Todos los derechos reservados.</p>
+            <div class="mt-4 flex justify-center space-x-6 text-sm text-gray-400">
+                <a href="#" class="hover:text-white">Aviso de Privacidad</a>
+                <a href="#" class="hover:text-white">Términos y Condiciones</a>
+                <a href="#" class="hover:text-white">Soporte</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
